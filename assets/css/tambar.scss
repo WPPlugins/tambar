@@ -12,6 +12,8 @@ $media-sizes: ( 'mobile': 782px );
 }
 
 html {
+	/*margin: transform $main-animation;*/
+
 	&:not( .tambar-loaded ) {
 		margin: 0 !important;
 
@@ -19,8 +21,16 @@ html {
 		#wpadminbar { opacity: 0; }
 	}
 
-	/* Tambar switcher */
+	/* Admin bar */
 	#wpadminbar {
+		position: fixed !important;
+		top: 0;
+
+		opacity: 1;
+
+		/*transition: transform $main-animation;*/
+
+		/* Tambar switcher */
 		.tambar-switcher {
 			$size: 30px;
 			$mobile-size: 40px;
@@ -58,21 +68,23 @@ html {
 		}
 	}
 
-	/* Admin bar bottom */
+	/* Hidden */
+	&.admin-bar-hidden {
+		margin: 0 !important;
+
+		#wpadminbar { transform: translateY( -100% ); }
+		.tambar-icon { transform: rotate( 180deg ); }
+	}
+
+	/* Bottom mode */
 	&.admin-bar-bottom {
 		margin-top: 0 !important;
-		margin-bottom: var( --wp-admin--admin-bar--height ) !important;
-	
-		transition: margin $main-animation;
+		margin-bottom: var( --wp-admin--admin-bar--height );
 
+		/* Admin bar */
 		#wpadminbar {
-			position: fixed !important;
 			top: unset;
 			bottom: 0;
-
-			opacity: 1;
-		
-			transition: transform $main-animation;
 		
 			.ab-sub-wrapper {
 				bottom: 100%;
@@ -86,16 +98,11 @@ html {
 				.tambar-icon { transform: rotate( 180deg ); }
 			}
 		}
-		/* Admin bar hidden */
-		&.admin-bar-hidden {
-			margin: 0 !important;
 
-			#wpadminbar {
-				transform: translateY( var( --wp-admin--admin-bar--height ) );
-			}
-			.tambar-icon {
-				transform: rotate( 0deg ) !important;
-			}
+		/* Hidden */
+		&.admin-bar-hidden {
+			#wpadminbar { transform: translateY( 100% ); }
+			.tambar-icon { transform: rotate( 0deg ) !important; }
 		}
 	}
 }

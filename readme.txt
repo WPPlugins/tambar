@@ -24,7 +24,10 @@ or
 
 == Changelog ==
 
-= 0.9 =
+= 1.0.0 =
+* Settings bugs fixed
+
+= 0.9.0 =
 * Option page
 * Show/hide admin bar with shortcut
 * Admin bar parameters with cookies
@@ -36,5 +39,5 @@ or
 * Switcher arrow icon
 * Show/hide admin bar functionality
 
-= 0.8 =
+= 0.8.0 =
 * Initial release

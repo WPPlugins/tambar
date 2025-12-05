@@ -3,12 +3,12 @@
  * Plugin Name:       Tambar
  * Plugin URI:        https://wordpress.org/plugins/tambar/
  * Description:       Change the position of your admin bar to achieve more convenience and versatility.
- * Version:           0.9
+ * Version:           1.0.0
  * Tags:              admin, bar, adminbar, toolbar, bottom
  * Requires at least: 4.7
  * Requires PHP:      5.6
  * Tested up to:      6.0.2
- * Stable tag:        0.9
+ * Stable tag:        1.0.0
  * Author:            Yan Metelitsa
  * Author URI:        https://yanmet.com/
  * License:           GPL v3
@@ -29,24 +29,27 @@
 		class Tambar {
 			/* Constructor */
 			public function __construct () {
-				$this->setup_tambar_cookies();
 				$this->connect_tambar_custom_files();
 				$this->init_tambar_options_page();
+				$this->setup_tambar_cookies();
 			}
 	
 			/* Set cookie value or default */
-			public static function setup_tambar_cookie ( $name, $value = null, int $expire_days, $default ) {
+			public static function set_tambar_cookie ( $name, $value = null, int $expire_days, $default = null ) {
 				if ( !isset( $_COOKIE[ $name ] ) ) {
 					$value = $default;
 				}
-				if ( isset( $value ) ) {
+				if ( !is_null( $value ) ) {
 					setcookie( $name, $value, time() + $expire_days * 86400, '/' );
 				}
 			}
-			/* Set option cookies */
+			/* Set tambar cookies */
 			public function setup_tambar_cookies () {
-				$this->setup_tambar_cookie( 'tambar_is_visible', null, 7, 1 );
-				$this->setup_tambar_cookie( 'tambar_position', get_option( 'tambar_admin_bar_position' ), 7, 'bottom', );
+				$this->set_tambar_cookie( 'tambar_is_visible', null, 7, 1 );
+				$this->set_tambar_cookie( 'tambar_plugin_dir', TAMBAR_DIR, 7, TAMBAR_DIR );
+				$this->set_tambar_cookie( 'tambar_assets_dir', TAMBAR_ASSETS_DIR, 7, TAMBAR_ASSETS_DIR );
+
+				$this->set_tambar_cookie( 'tambar_admin_bar_position', get_option( 'tambar_admin_bar_position' ), 7, get_option( 'tambar_admin_bar_position' ) );
 			}
 	
 			/* Connect CSS and JS files */

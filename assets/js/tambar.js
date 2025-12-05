@@ -11,103 +11,88 @@ class Cookies {
 	}
 
 	/* Set cookie */
-	static set ( name, value ) {
-		document.cookie = `${name}=${value}`;
+	static set ( name, value, days = 7 ) {
+		let date = new Date();
+		date.setTime( date.getTime() + ( days * 24 * 60 * 60 *1000 ) );
+		const expires = date.toGMTString();
+
+		document.cookie = `${name}=${value}; expires=${expires}; path=/`;
 	}
 }
 
 /* Tambar class */
 class Tambar {
 	constructor() {
+		this.createTambarSwitcher();
+		this.setHTMLClasses();
+	}
+
+	/* Create Tambar switcher */
+	createTambarSwitcher () {
 		/* Create switcher elements */
 		this.tambarSwitcher = document.createElement( 'div' );
 		this.tambarSwitcherIcon = document.createElement( 'div' );
 
 		/* Set switcher element */
 		this.tambarSwitcher.classList.add( 'tambar-switcher' );
-		this.tambarSwitcher.setAttribute( 'onclick', 'Tambar.toggleWPAdminBar()' );
+		this.tambarSwitcher.addEventListener( 'click', e => Tambar.toggleWPAdminBar() );
 
 		/* Set switcher icon element */
 		this.tambarSwitcherIcon.classList.add( 'tambar-icon' );
 
 		/* Show switcher */
 		this.tambarSwitcher.appendChild( this.tambarSwitcherIcon );
-		Tambar.WPAdminBar.appendChild( this.tambarSwitcher );
-
-		/* Set admin bar position html class */
-		if ( Tambar.cookieName( 'position' ) ) {
-			Tambar.setHTMLAdminBarPositionClass( Cookies.get( Tambar.cookieName( 'position' ) ) );
+		Tambar.getWPAdminBar.appendChild( this.tambarSwitcher );
+	}
+	/* Check admin bar status and set html tag classes */
+	setHTMLClasses () {
+		if ( Cookies.get( Tambar.cookiesNames( 'admin_bar_position' ) ) == 'bottom' ) {
+			Tambar.getHTMLTag.classList.add( 'admin-bar-bottom' );
 		}
-		/* Set visibility class */
-		if ( !Tambar.isWPAdminBarVisible ) {
-			Tambar.hideWPAdminBar();
+		if ( Cookies.get( Tambar.cookiesNames( 'is_visible' ) ) == 0 ) {
+			Tambar.getHTMLTag.classList.add( 'admin-bar-hidden' );
 		}
 	}
 
-	/* Cookie name */
-	static cookieName ( name ) {
+	/* Toggle admin bar */
+	static toggleWPAdminBar () {
+		Tambar.getHTMLTag.classList.toggle( 'admin-bar-hidden' );
+
+		let cookieValue = 1;
+		if ( Tambar.getHTMLTag.classList.contains( 'admin-bar-hidden' ) ) cookieValue = 0;
+
+		Cookies.set( Tambar.cookiesNames( 'is_visible' ), cookieValue );
+	}
+
+	/* Get cookie name */
+	static cookiesNames ( slug ) {
 		const cookiesNames = {
-			position:  'tambar_position',
-			is_hidden: 'tambar_is_visible',
+			is_visible: 'tambar_is_visible',
+			plugin_dir: 'tambar_plugin_dir',
+			assets_dir: 'tambar_assets_dir',
+
+			admin_bar_position: 'tambar_admin_bar_position',
 		};
 
-		return cookiesNames[ name ];
+		return cookiesNames[ slug ];
 	}
 
 	/* Get HTML tag */
-	static get html () {
-		return document.querySelector( 'html' );
-	}
-	/* Hide admin bar */
-	static setHTMLAdminBarPositionClass ( position ) {
-		const classes = {
-			bottom: 'admin-bar-bottom',
-		};
-
-		for ( const className in classes ) {
-			Tambar.html.classList.remove( classes[ className ] );
-		}
-
-		if ( classes[ position ] ) {
-			Tambar.html.classList.add( classes[ position ] );
-		}
-	}
-	
+	static get getHTMLTag () { return document.querySelector( 'html' ); }
 	/* Get WP admin bar */
-	static get WPAdminBar () {
-		return document.querySelector( '#wpadminbar' );
-	}
-	/* Toggle WP admin bar */
-	static toggleWPAdminBar () {
-		if ( Tambar.isWPAdminBarVisible ) Cookies.set( Tambar.cookieName( 'is_hidden' ), 0 );
-		else Cookies.set( Tambar.cookieName( 'is_hidden' ), 1 );
-
-		const html = document.querySelector( 'html' );
-		html.classList.toggle( 'admin-bar-hidden' );
-	}
-	/* Hide admin bar */
-	static hideWPAdminBar () {
-		Cookies.set( Tambar.cookieName( 'is_hidden' ), 0 );
-
-		const html = document.querySelector( 'html' );
-		html.classList.add( 'admin-bar-hidden' );
-	}
-
-	/* Is WP admin bar active */
-	static get isWPAdminBarVisible () {
-		return parseInt( Cookies.get( Tambar.cookieName( 'is_hidden' ) ) ) == 1;
-	}
+	static get getWPAdminBar () { return document.querySelector( '#wpadminbar' ); }
 }
 
 /* Add new HTML to admin bar after page load */
 window.addEventListener( 'load', e => {
 	new Tambar();
+
 	setTimeout( () => {
-		Tambar.html.classList.add( 'tambar-loaded' );
+		Tambar.getHTMLTag.classList.add( 'tambar-loaded' );
 	}, 1 );
-	
 });
 
+/* Shortcut to show/hide */
 window.addEventListener( 'keydown', e => {
 	if (
 		(!e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) ||
