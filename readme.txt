@@ -1,10 +1,10 @@
 === Tambar – Bottom Admin Bar ===
 Contributors: yanmetelitsa
 Tags: adminbar, admin, bar, position, bottom
-Stable tag: 2.2.1
+Stable tag: 2.3.4
 Requires PHP: 7.3
 Requires at least: 6.0
-Tested up to: 6.6.2
+Tested up to: 6.8
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,14 +18,8 @@ A fixed header is a common feature on many websites, but it can interfere with t
 
 * Move the admin bar to the bottom
 * Set different admin bar positions for desktop and mobile
-* Use a switcher to hide the admin bar
-
-== Installation ==
-
-1. **Visit** Plugins > Add New
-1. **Search** for "Tambar"
-1. **Install and Activate** Tambar from the Plugins page
-1. Use the [`body_class()`](https://developer.wordpress.org/reference/functions/body_class/) function in your template.
+* Use switcher to hide the admin bar
+* Hide the admin bar for selected roles
 
 == Frequently Asked Questions ==
 
@@ -37,30 +31,39 @@ This function should be placed inside the `<body>` tag, typically found in the `
 
 == Changelog ==
 
+= 2.3.3 =
+* Fix: WordPress 6.7.0 `get_plugin_data()` 
+
+= 2.3.1 =
+* Fix: Show admin bar for role
+
+= 2.3.0 =
+* New: Ability to hide the admin bar for roles
+
 = 2.2.1 =
-* Show/hide cookie value read bug fix
+* Fix: Show/hide cookie value
 
 = 2.1.9 =
-* Now plugin's assets (JS and CSS) are loaded only when the admin bar is showed
+* Fix: Plugin's assets loading only when the admin bar is displayed
 
 = 2.1.6 =
-* New switcher options
+* New: Switcher options
 
 = 2.1.0 =
-* Admin bar state via PHP (no twinks)
-* New options logic
+* New: Admin bar state via PHP (no twinks)
+* New: Options logic
 
 = 2.0.6 =
-* Admin bar position options for mobile
+* New: Admin bar position options for mobile
 
 = 2.0 =
-* New flexible plugin core
+* New: Flexible plugin core
 
 = 1.0.0 =
-* Switched to SCSS
-* Show/hide admin bar functionality
-* Added options page
-* Smoother admin bar loading
+* New: Switched to SCSS
+* New: Options page
+* New: Show/hide admin bar functionality
+* Fix: Smoother admin bar loading
 
 = 0.9.0 =
 * Initial release

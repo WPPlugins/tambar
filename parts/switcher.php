@@ -1,8 +1,6 @@
 <?php
 	// Exits if accessed directly.
-	if ( ! defined( 'ABSPATH' ) ) exit;
+	defined( 'ABSPATH' ) || exit;
 ?>
 
-<div id="tambar-switcher" onclick="tambarSwitcherClick()">
-	<span></span>
-</div>
+<div id="tambar-switcher" onclick="tambarToggle()"><span></span></div>
