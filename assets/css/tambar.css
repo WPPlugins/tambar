@@ -1,0 +1,34 @@
+html { /* Tambar switcher */ /* Admin bar bottom */ }
+
+html:not(.tambar-loaded) { margin: 0 !important; }
+
+html:not(.tambar-loaded), html:not(.tambar-loaded) #wpadminbar { transition: none !important; }
+
+html:not(.tambar-loaded) #wpadminbar { opacity: 0; }
+
+html #wpadminbar .tambar-switcher { background: #2c3338; width: 30px; height: 30px; box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2); cursor: pointer; position: absolute; top: 100%; left: calc( 35px - 30px / 2); transition: height ease 0.1s, padding ease 0.1s; }
+
+@media only screen and (max-width: 782px) { html #wpadminbar .tambar-switcher { width: 40px; height: 40px; left: calc( 52px - 40px / 2); } }
+
+html #wpadminbar .tambar-switcher:hover { padding: 5px 0 0 0; }
+
+html #wpadminbar .tambar-switcher .tambar-icon { background-image: url(../img/arrow.svg); background-repeat: no-repeat; background-position: center; background-size: 40%; width: 100%; height: 100%; }
+
+html.admin-bar-bottom { margin-top: 0 !important; margin-bottom: var(--wp-admin--admin-bar--height) !important; transition: margin ease 0.1s; /* Admin bar hidden */ }
+
+html.admin-bar-bottom #wpadminbar { position: fixed !important; top: unset; bottom: 0; opacity: 1; transition: transform ease 0.1s; }
+
+html.admin-bar-bottom #wpadminbar .ab-sub-wrapper { bottom: 100%; }
+
+html.admin-bar-bottom #wpadminbar .tambar-switcher { top: unset; bottom: 100%; }
+
+html.admin-bar-bottom #wpadminbar .tambar-switcher:hover { padding: 0 0 5px 0; }
+
+html.admin-bar-bottom #wpadminbar .tambar-switcher .tambar-icon { transform: rotate(180deg); }
+
+html.admin-bar-bottom.admin-bar-hidden { margin: 0 !important; }
+
+html.admin-bar-bottom.admin-bar-hidden #wpadminbar { transform: translateY(var(--wp-admin--admin-bar--height)); }
+
+html.admin-bar-bottom.admin-bar-hidden .tambar-icon { transform: rotate(0deg) !important; }
+/*# sourceMappingURL=tambar.css.map */
