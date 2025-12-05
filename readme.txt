@@ -1,14 +1,14 @@
-=== Tambar ===
+=== Tambar - Bottom Admin Toolbar ===
 Contributors: yanmetelitsa
 Tags: admin, bar, adminbar, toolbar, bottom
 Requires at least: 4.7
-Tested up to: 6.0.2
+Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 0.9
+Stable tag: 2.0
 License: GPL v3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Change the position of your admin bar to achieve more convenience and versatility.
+Plugin that allows you to change the position of the admin bar and hide it to reach better convenience and versatility.
 
 == Installation ==
 
@@ -22,21 +22,36 @@ or
 2. **Upload** the **tambar** folder to the **/wp-content/plugins** directory
 3. **Activate** the plugin through the "Plugins" menu in WordPress
 
+To make the plugin works, you must use `body_class()` function in your template.
+
 == Changelog ==
+
+= 2.0 =
+* New, more flexible plugin core
+* Cookies bugs fixed
+
+= 1.0.3 =
+* Show/hide admin bar animation
+
+= 1.0.2 =
+* Ukrainian localization
+
+= 1.0.1 =
+* Settings save bug fixed
+* Belarusian localization
 
 = 1.0.0 =
 * Settings bugs fixed
 
 = 0.9.0 =
-* Option page
-* Show/hide admin bar with shortcut
-* Admin bar parameters with cookies
+* Added option page
+* Added show/hide admin bar button
+* Admin bar parameters in cookie
 * Smoother admin bar loading
 * Russian localization
 
 = 0.8.1 =
 * Switched to SCSS
-* Switcher arrow icon
 * Show/hide admin bar functionality
 
 = 0.8.0 =

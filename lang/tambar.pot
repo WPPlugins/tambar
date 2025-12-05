@@ -25,9 +25,7 @@ msgid "Bottom"
 msgstr ""
 
 #. Description of the plugin
-msgid ""
-"Change the position of your admin bar to achieve more convenience and "
-"versatility."
+msgid "Plugin that allows you to change the position of the admin bar and hide it to reach better convenience and versatility."
 msgstr ""
 
 #. URI of the plugin

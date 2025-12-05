@@ -1,40 +1,72 @@
-html { /*margin: transform $main-animation;*/ /* Admin bar */ /* Hidden */ /* Bottom mode */ }
+/* Any mode */
+html {
+  /** Visible */
+  /* Hidden */
+}
+html #wpadminbar {
+  position: fixed;
+  transition: transform ease 0.25s;
+}
+html #wpadminbar #wpadminbar-tambar-hide-switch {
+  background-color: #2c3338;
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  position: absolute;
+  top: 100%;
+  left: calc( 35px - 30px / 2 );
+}
+@media only screen and (max-width: 782px) {
+  html #wpadminbar #wpadminbar-tambar-hide-switch {
+    width: 40px;
+    height: 40px;
+    left: calc( 52px - 40px / 2 );
+  }
+}
+html #wpadminbar #wpadminbar-tambar-hide-switch-icon {
+  background-image: url(../img/arrow.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40%;
+  width: 100%;
+  height: 100%;
+}
+html:has(body.admin-bar-hidden) {
+  margin-top: 0 !important;
+}
+html:has(body.admin-bar-hidden) #wpadminbar {
+  transform: translateY(calc(0px - var(--wp-admin--admin-bar--height)));
+}
+html:has(body.admin-bar-hidden) #wpadminbar-tambar-hide-switch-icon {
+  transform: rotate(180deg);
+}
 
-html:not(.tambar-loaded) { margin: 0 !important; }
-
-html:not(.tambar-loaded), html:not(.tambar-loaded) #wpadminbar { transition: none !important; }
-
-html:not(.tambar-loaded) #wpadminbar { opacity: 0; }
-
-html #wpadminbar { position: fixed !important; top: 0; opacity: 1; /*transition: transform $main-animation;*/ /* Tambar switcher */ }
-
-html #wpadminbar .tambar-switcher { background: #2c3338; width: 30px; height: 30px; box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2); cursor: pointer; position: absolute; top: 100%; left: calc( 35px - 30px / 2); transition: height ease 0.1s, padding ease 0.1s; }
-
-@media only screen and (max-width: 782px) { html #wpadminbar .tambar-switcher { width: 40px; height: 40px; left: calc( 52px - 40px / 2); } }
-
-html #wpadminbar .tambar-switcher:hover { padding: 5px 0 0 0; }
-
-html #wpadminbar .tambar-switcher .tambar-icon { background-image: url(../img/arrow.svg); background-repeat: no-repeat; background-position: center; background-size: 40%; width: 100%; height: 100%; }
-
-html.admin-bar-hidden { margin: 0 !important; }
-
-html.admin-bar-hidden #wpadminbar { transform: translateY(-100%); }
-
-html.admin-bar-hidden .tambar-icon { transform: rotate(180deg); }
-
-html.admin-bar-bottom { margin-top: 0 !important; margin-bottom: var(--wp-admin--admin-bar--height); /* Admin bar */ /* Hidden */ }
-
-html.admin-bar-bottom #wpadminbar { top: unset; bottom: 0; }
-
-html.admin-bar-bottom #wpadminbar .ab-sub-wrapper { bottom: 100%; }
-
-html.admin-bar-bottom #wpadminbar .tambar-switcher { top: unset; bottom: 100%; }
-
-html.admin-bar-bottom #wpadminbar .tambar-switcher:hover { padding: 0 0 5px 0; }
-
-html.admin-bar-bottom #wpadminbar .tambar-switcher .tambar-icon { transform: rotate(180deg); }
-
-html.admin-bar-bottom.admin-bar-hidden #wpadminbar { transform: translateY(100%); }
-
-html.admin-bar-bottom.admin-bar-hidden .tambar-icon { transform: rotate(0deg) !important; }
-/*# sourceMappingURL=tambar.css.map */
+/* Bottom mode */
+html:has(body.bottom-admin-bar) {
+  margin-top: 0 !important;
+  margin-bottom: var(--wp-admin--admin-bar--height);
+  /* Visible */
+  /* Hidden */
+}
+html:has(body.bottom-admin-bar) #wpadminbar {
+  top: unset;
+  bottom: 0;
+}
+html:has(body.bottom-admin-bar) #wpadminbar .ab-sub-wrapper {
+  transform: translateY(calc(-100% - var(--wp-admin--admin-bar--height)));
+}
+html:has(body.bottom-admin-bar) #wpadminbar #wpadminbar-tambar-hide-switch {
+  top: unset;
+  bottom: 100%;
+  transform: rotate(180deg);
+}
+html:has(body.bottom-admin-bar):has(body.admin-bar-hidden) {
+  margin-bottom: 0 !important;
+}
+html:has(body.bottom-admin-bar):has(body.admin-bar-hidden) #wpadminbar {
+  transform: translateY(var(--wp-admin--admin-bar--height));
+}
+html:has(body.bottom-admin-bar):has(body.admin-bar-hidden) #wpadminbar-tambar-hide-switch-icon {
+  transform: rotate(180deg);
+}/*# sourceMappingURL=tambar.css.map */
