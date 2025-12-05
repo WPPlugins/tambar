@@ -1,58 +1,66 @@
-=== Tambar - Bottom Admin Toolbar ===
+=== Tambar – Bottom Admin Bar ===
 Contributors: yanmetelitsa
-Tags: admin, bar, adminbar, toolbar, bottom
-Requires at least: 4.7
-Tested up to: 6.2
-Requires PHP: 5.6
-Stable tag: 2.0
-License: GPL v3
+Tags: adminbar, admin, bar, position, bottom
+Stable tag: 2.2.1
+Requires PHP: 7.3
+Requires at least: 6.0
+Tested up to: 6.6.2
+License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Plugin that allows you to change the position of the admin bar and hide it to reach better convenience and versatility.
+A fixed header is a common feature on many websites, but it can interfere with the WordPress admin bar. Tambar solves this problem!
+
+== Description ==
+
+A fixed header is a common feature on many websites, but it can interfere with the WordPress admin bar. Tambar solves this problem!
+
+**Features**
+
+* Move the admin bar to the bottom
+* Set different admin bar positions for desktop and mobile
+* Use a switcher to hide the admin bar
 
 == Installation ==
 
 1. **Visit** Plugins > Add New
-2. **Search** for "Tambar"
-3. **Install and Activate** Tambar from your Plugins page
+1. **Search** for "Tambar"
+1. **Install and Activate** Tambar from the Plugins page
+1. Use the [`body_class()`](https://developer.wordpress.org/reference/functions/body_class/) function in your template.
 
-or
+== Frequently Asked Questions ==
 
-1. **Download** the Tambar plugin
-2. **Upload** the **tambar** folder to the **/wp-content/plugins** directory
-3. **Activate** the plugin through the "Plugins" menu in WordPress
+= I installed and activated the plugin, but it doesn't work =
 
-To make the plugin works, you must use `body_class()` function in your template.
+To use the plugin, you need to add the [`body_class()`](https://developer.wordpress.org/reference/functions/body_class/) function to your theme.
+
+This function should be placed inside the `<body>` tag, typically found in the `header.php` file within your theme's directory.
 
 == Changelog ==
 
+= 2.2.1 =
+* Show/hide cookie value read bug fix
+
+= 2.1.9 =
+* Now plugin's assets (JS and CSS) are loaded only when the admin bar is showed
+
+= 2.1.6 =
+* New switcher options
+
+= 2.1.0 =
+* Admin bar state via PHP (no twinks)
+* New options logic
+
+= 2.0.6 =
+* Admin bar position options for mobile
+
 = 2.0 =
-* New, more flexible plugin core
-* Cookies bugs fixed
-
-= 1.0.3 =
-* Show/hide admin bar animation
-
-= 1.0.2 =
-* Ukrainian localization
-
-= 1.0.1 =
-* Settings save bug fixed
-* Belarusian localization
+* New flexible plugin core
 
 = 1.0.0 =
-* Settings bugs fixed
-
-= 0.9.0 =
-* Added option page
-* Added show/hide admin bar button
-* Admin bar parameters in cookie
-* Smoother admin bar loading
-* Russian localization
-
-= 0.8.1 =
 * Switched to SCSS
 * Show/hide admin bar functionality
+* Added options page
+* Smoother admin bar loading
 
-= 0.8.0 =
+= 0.9.0 =
 * Initial release

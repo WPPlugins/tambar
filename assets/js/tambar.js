@@ -1,35 +1,12 @@
 'use strict';
 
-window.addEventListener( 'load', e => {
-	/** Get admin bar */
-	const adminBar = document.querySelector( '#wpadminbar' );
+/** Toggles WordPress adminbar state */
+function tambarSwitcherClick () {
+	document.querySelectorAll( 'body' ).forEach( body => {
+		body.classList.toggle( 'tambar-hidden' );
 
-	/** Create switcher */
-	const tambarHideSwitch = document.createElement( 'div' );
-	tambarHideSwitch.setAttribute( 'id', 'wpadminbar-tambar-hide-switch' );
-	tambarHideSwitch.setAttribute( 'onclick', 'toggleAdminBarHideMode()' );
+		const isHidden = body.classList.contains( 'tambar-hidden' ) ? 1 : 0;
 
-	/** Create switcher icon */
-	const tambarHideSwitchIcon = document.createElement( 'div' );
-	tambarHideSwitchIcon.setAttribute( 'id', 'wpadminbar-tambar-hide-switch-icon' );
-
-	/** Append icon */
-	tambarHideSwitch.appendChild( tambarHideSwitchIcon );
-
-	/** Append switcher */
-	adminBar.appendChild( tambarHideSwitch );
-});
-
-function toggleAdminBarHideMode () {
-	/** Get body */
-	const body = document.querySelector( 'body' );
-
-	/** Toggle class */
-	body.classList.toggle( 'admin-bar-hidden' );
-
-	/** Get is class active */
-	const isHidden = body.classList.contains( 'admin-bar-hidden' );
-
-	/** Rewrite cookie */
-	document.cookie = `tambar-admin-bar-hidden=${isHidden}; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+		document.cookie = `tambar-is-hidden=${isHidden};max-age=${10*3600*24};path=/;`;
+	});
 }
